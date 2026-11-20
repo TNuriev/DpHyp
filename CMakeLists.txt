@@ -27,6 +27,7 @@ add_executable(DpHyp
     query.h
     costmodel.h
     costmodel.cpp
+    plan.h
 )
 
 if (DHPYP_BUILD_TESTS)
