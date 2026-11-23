@@ -4,7 +4,7 @@ set(DHPYP_TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/../costmodel.cpp
 )
 
-foreach(name nodeset hypergraph costmodel)
+foreach(name nodeset hypergraph costmodel plan)
     add_executable(test_${name} test_${name}.cpp ${DHPYP_TEST_SOURCES})
     target_include_directories(test_${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
     add_test(NAME test_${name} COMMAND test_${name})
