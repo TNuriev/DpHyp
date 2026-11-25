@@ -30,6 +30,10 @@ add_executable(DpHyp
     plan.h
     dphyp.h
     dphyp.cpp
+    plan_print.h
+    plan_print.cpp
+    demo.h
+    demo.cpp
 )
 
 if (DHPYP_BUILD_TESTS)
