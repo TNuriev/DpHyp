@@ -28,6 +28,8 @@ add_executable(DpHyp
     costmodel.h
     costmodel.cpp
     plan.h
+    dphyp.h
+    dphyp.cpp
 )
 
 if (DHPYP_BUILD_TESTS)
