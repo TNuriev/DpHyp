@@ -34,6 +34,8 @@ add_executable(DpHyp
     plan_print.cpp
     demo.h
     demo.cpp
+    parser.h
+    parser.cpp
 )
 
 if (DHPYP_BUILD_TESTS)
