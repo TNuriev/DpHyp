@@ -209,6 +209,36 @@ int main()
         CHECK(isConnected(q.g));
         checkAgainstBruteForce(q);
     }
+    for (int iter = 0; iter < 10; ++iter) {
+        const int n = 9 + static_cast<int>(rng() % 2u); // 9..10
+        const query q = makeRandom(n, rng);
+        CHECK(isConnected(q.g));
+        checkAgainstBruteForce(q);
+    }
+
+    // Верхняя граница: 64 отношения, all(64) без переполнений.
+    {
+        query q = makeChain(64, 0.5, 100.0);
+        CHECK(isConnected(q.g));
+        const DphypResult r = dphyp(q);
+        CHECK(r.plan.node >= 0);
+        if (r.plan.node >= 0) {
+            CHECK(std::isfinite(r.plan.cost));
+            validateNode(q, r.arena, r.plan.node, all(64));
+        }
+    }
+
+    // Гиперребро {0} - {1,2} без связи внутри {1,2}: гиперграф связен,
+    // но дерева соединений без cross product не существует.
+    {
+        query q(3);
+        q.cardinality = {10.0, 20.0, 30.0};
+        std::string err;
+        CHECK(addEdge(q.g, singleton(0), singleton(1) | singleton(2), 0.5, err));
+        CHECK(isConnected(q.g));
+        const DphypResult r = dphyp(q);
+        CHECK(r.plan.node < 0);
+    }
 
     return checkResult();
 }

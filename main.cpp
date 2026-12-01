@@ -18,7 +18,7 @@ void run(const std::string& name, const query& q)
 
     const DphypResult result = dphyp(q);
     if (result.plan.node < 0) {
-        std::cout << "no plan (hypergraph is not connected)\n\n";
+        std::cout << "no plan (no connected join tree without cross products)\n\n";
         return;
     }
 
