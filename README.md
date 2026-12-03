@@ -43,6 +43,7 @@ DPhyp — это динамическое программирование по 
 - до **64 отношений** — множества хранятся в `std::uint64_t`;
 - DPhyp без SES/TES, non-inner joins и generalized hypergraph `(u, v, w)`;
 - упрощённая стоимостная модель;
+- классическая структура: заголовки в `include/`, реализации в `src/`;
 - текстовый парсер, CLI, демо-запросы;
 - тесты, включая сравнение с полным перебором.
 
@@ -126,27 +127,27 @@ _Рисунок 3 из статьи: трассировка DPhyp для гип�
 
 | Функция / тип | Файл | Что делает |
 | --- | --- | --- |
-| `NodeSet` | `nodeset.h` | `std::uint64_t`, битовое множество отношений |
-| `singleton`, `all`, `below` | `nodeset.h` | маски одного отношения, первых `n`, младших `i` |
-| `isSubset`, `intersects`, `disjoint`, `isEmpty` | `nodeset.h` | проверки множеств |
-| `minElement`, `lowestBit`, `toString` | `nodeset.h` | минимальный элемент, младший бит, печать |
-| `addEdge` | `hypergraph.h/.cpp` | валидирует и добавляет гиперребро |
-| `isConnected` | `hypergraph.h/.cpp` | связность гиперграфа |
-| `joinSelectivity` | `costmodel.h/.cpp` | произведение селективностей соединяющих рёбер |
-| `joinCardinality` | `costmodel.h/.cpp` | кардинальность результата соединения |
-| `PlanNode`, `Plan`, `DpTable` | `plan.h` | узел арены, запись ДП, таблица |
-| `PlanArena` | `plan.h` | хранение планов, снаружи — индексы |
-| `neighborhood` | `dphyp.h/.cpp` | окрестность `N(S)` |
-| `hasConnectingEdge` | `dphyp.h/.cpp` | есть ли ребро между `S1` и `S2` |
-| `dphyp` | `dphyp.h/.cpp` | запускает `Solve`, возвращает план и арену |
-| `Context::emitCsg` | `dphyp.cpp` | перебирает дополнения для `S1` |
-| `Context::enumerateCsgRec` | `dphyp.cpp` | перечисляет связные расширения `S1` |
-| `Context::enumerateCmpRec` | `dphyp.cpp` | рекурсивно достраивает дополнение |
-| `Context::emitCsgCmp` | `dphyp.cpp` | соединяет планы и обновляет `dpTable` |
-| `forEachSubsetBySize` | `dphyp.cpp` | перебор подмножеств по возрастанию мощности |
-| `toString`, `explain` | `plan_print.h/.cpp` | печать дерева плана и стоимости |
-| `parseQuery` | `parser.h/.cpp` | разбор текстового формата |
-| `demoFig2`, `demoChain`, `demoStar`, `demoClique`, `demoHyper` | `demo.h/.cpp` | встроенные демо-запросы |
+| `NodeSet` | `include/nodeset.h` | `std::uint64_t`, битовое множество отношений |
+| `singleton`, `all`, `below` | `include/nodeset.h` | маски одного отношения, первых `n`, младших `i` |
+| `isSubset`, `intersects`, `disjoint`, `isEmpty` | `include/nodeset.h` | проверки множеств |
+| `minElement`, `lowestBit`, `toString` | `include/nodeset.h` | минимальный элемент, младший бит, печать |
+| `addEdge` | `include/hypergraph.h`, `src/hypergraph.cpp` | валидирует и добавляет гиперребро |
+| `isConnected` | `include/hypergraph.h`, `src/hypergraph.cpp` | связность гиперграфа |
+| `joinSelectivity` | `include/costmodel.h`, `src/costmodel.cpp` | произведение селективностей соединяющих рёбер |
+| `joinCardinality` | `include/costmodel.h`, `src/costmodel.cpp` | кардинальность результата соединения |
+| `PlanNode`, `Plan`, `DpTable` | `include/plan.h` | узел арены, запись ДП, таблица |
+| `PlanArena` | `include/plan.h` | хранение планов, снаружи — индексы |
+| `neighborhood` | `include/dphyp.h`, `src/dphyp.cpp` | окрестность `N(S)` |
+| `hasConnectingEdge` | `include/dphyp.h`, `src/dphyp.cpp` | есть ли ребро между `S1` и `S2` |
+| `dphyp` | `include/dphyp.h`, `src/dphyp.cpp` | запускает `Solve`, возвращает план и арену |
+| `Context::emitCsg` | `src/dphyp.cpp` | перебирает дополнения для `S1` |
+| `Context::enumerateCsgRec` | `src/dphyp.cpp` | перечисляет связные расширения `S1` |
+| `Context::enumerateCmpRec` | `src/dphyp.cpp` | рекурсивно достраивает дополнение |
+| `Context::emitCsgCmp` | `src/dphyp.cpp` | соединяет планы и обновляет `dpTable` |
+| `forEachSubsetBySize` | `src/dphyp.cpp` | перебор подмножеств по возрастанию мощности |
+| `toString`, `explain` | `include/plan_print.h`, `src/plan_print.cpp` | печать дерева плана и стоимости |
+| `parseQuery` | `include/parser.h`, `src/parser.cpp` | разбор текстового формата |
+| `demoFig2`, `demoChain`, `demoStar`, `demoClique`, `demoHyper` | `include/demo.h`, `src/demo.cpp` | встроенные демо-запросы |
 | `bruteForceCost` | `tests/bruteforce.h` | оракул полного перебора для тестов |
 
 ## Формат запроса
@@ -199,16 +200,25 @@ ctest --test-dir build-tests --output-on-failure
 
 ```text
 DpHyp/
-├── nodeset.h              # битовые множества
-├── hypergraph.h/.cpp      # гиперрёбра, валидация, связность
-├── query.h                # гиперграф + кардинальности
-├── costmodel.h/.cpp       # селективность и кардинальность
-├── plan.h                 # арена планов и dpTable
-├── dphyp.h/.cpp           # ядро алгоритма
-├── plan_print.h/.cpp      # печать плана
-├── parser.h/.cpp          # текстовый формат
-├── demo.h/.cpp            # демо-запросы
-├── main.cpp               # CLI
+├── CMakeLists.txt
+├── include/               # заголовочные файлы
+│   ├── nodeset.h          # битовые множества
+│   ├── hypergraph.h       # гиперрёбра, валидация, связность
+│   ├── query.h            # гиперграф + кардинальности
+│   ├── costmodel.h        # селективность и кардинальность
+│   ├── plan.h             # арена планов и dpTable
+│   ├── dphyp.h            # ядро алгоритма
+│   ├── plan_print.h       # печать плана
+│   ├── parser.h           # текстовый формат
+│   └── demo.h             # демо-запросы
+├── src/                   # реализации
+│   ├── hypergraph.cpp
+│   ├── costmodel.cpp
+│   ├── dphyp.cpp
+│   ├── plan_print.cpp
+│   ├── parser.cpp
+│   ├── demo.cpp
+│   └── main.cpp           # CLI
 ├── examples/fig2.txt      # пример запроса
 ├── docs/
 │   ├── ALGORITHM.md       # подробная сводка по алгоритму
