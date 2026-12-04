@@ -14,29 +14,38 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra)
 endif()
 
-# Тесты по умолчанию выключены, чтобы в дереве проекта был один таргет.
+# Тесты по умолчанию выключены, чтобы в дереве проекта был один исполняемый файл.
 # Включаются отдельной сборкой:
 #   cmake -S . -B build-tests -G Ninja -DDHPYP_BUILD_TESTS=ON
 option(DHPYP_BUILD_TESTS "Build unit tests" OFF)
 
-add_executable(DpHyp
-    main.cpp
-    nodeset.h
-    hypergraph.h
-    hypergraph.cpp
-    query.h
-    costmodel.h
-    costmodel.cpp
-    plan.h
-    dphyp.h
-    dphyp.cpp
-    plan_print.h
-    plan_print.cpp
-    demo.h
-    demo.cpp
-    parser.h
-    parser.cpp
+add_library(dphyp_core STATIC
+    src/hypergraph.cpp
+    src/costmodel.cpp
+    src/dphyp.cpp
+    src/plan_print.cpp
+    src/demo.cpp
+    src/parser.cpp
 )
+
+target_sources(dphyp_core PRIVATE
+    include/nodeset.h
+    include/hypergraph.h
+    include/query.h
+    include/costmodel.h
+    include/plan.h
+    include/dphyp.h
+    include/plan_print.h
+    include/parser.h
+    include/demo.h
+)
+
+target_include_directories(dphyp_core PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+add_executable(DpHyp src/main.cpp)
+target_link_libraries(DpHyp PRIVATE dphyp_core)
 
 if (DHPYP_BUILD_TESTS)
     enable_testing()
