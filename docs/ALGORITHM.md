@@ -50,7 +50,7 @@ S1, S2 — связные (csg),
 элемент. Если разрешать расширение только вверх от минимума, каждое множество
 порождается ровно один раз. `B_v` как раз запрещает всё, что меньше `v`.
 
-В коде это функция `dphyp()` в `dphyp.cpp`.
+В коде это функция `dphyp()` в `src/dphyp.cpp`.
 
 ## EnumerateCsgRec — расширение csg
 
@@ -203,27 +203,27 @@ cost(S)      = cost(S1) + cost(S2) + card(S1, S2)
 
 | Функция / тип | Файл | Назначение |
 | --- | --- | --- |
-| `NodeSet` | `nodeset.h` | `std::uint64_t`, битовое множество отношений |
-| `singleton`, `all`, `below` | `nodeset.h` | маска одного отношения, первых `n`, младших `i` |
-| `isSubset`, `intersects`, `disjoint`, `isEmpty` | `nodeset.h` | теоретико-множественные проверки |
-| `minElement`, `lowestBit`, `toString` | `nodeset.h` | минимальный элемент, младший бит, печать |
-| `addEdge` | `hypergraph.h/.cpp` | валидация и добавление гиперребра |
-| `isConnected` | `hypergraph.h/.cpp` | связность гиперграфа |
-| `joinSelectivity` | `costmodel.h/.cpp` | произведение селективностей соединяющих рёбер |
-| `joinCardinality` | `costmodel.h/.cpp` | кардинальность результата соединения |
-| `PlanNode`, `Plan`, `DpTable` | `plan.h` | узел арены, запись ДП, таблица |
-| `PlanArena` | `plan.h` | хранение узлов планов, снаружи — индексы |
-| `neighborhood` | `dphyp.h/.cpp` | окрестность `N(S)` |
-| `hasConnectingEdge` | `dphyp.h/.cpp` | проверка ребра между двумя множествами |
-| `dphyp` | `dphyp.h/.cpp` | запуск `Solve`, возврат плана и арены |
-| `Context::emitCsg` | `dphyp.cpp` | перебор дополнений для `S1` |
-| `Context::enumerateCsgRec` | `dphyp.cpp` | перечисление связных расширений `S1` |
-| `Context::enumerateCmpRec` | `dphyp.cpp` | рекурсивное достраивание дополнения |
-| `Context::emitCsgCmp` | `dphyp.cpp` | соединение планов и обновление `dpTable` |
-| `forEachSubsetBySize` | `dphyp.cpp` | подмножества по возрастанию мощности |
-| `toString`, `explain` | `plan_print.h/.cpp` | печать дерева плана и его стоимости |
-| `parseQuery` | `parser.h/.cpp` | разбор текстового формата запроса |
-| `demoFig2`, `demoChain`, `demoStar`, `demoClique`, `demoHyper` | `demo.h/.cpp` | встроенные демо-запросы |
+| `NodeSet` | `include/nodeset.h` | `std::uint64_t`, битовое множество отношений |
+| `singleton`, `all`, `below` | `include/nodeset.h` | маска одного отношения, первых `n`, младших `i` |
+| `isSubset`, `intersects`, `disjoint`, `isEmpty` | `include/nodeset.h` | теоретико-множественные проверки |
+| `minElement`, `lowestBit`, `toString` | `include/nodeset.h` | минимальный элемент, младший бит, печать |
+| `addEdge` | `include/hypergraph.h`, `src/hypergraph.cpp` | валидация и добавление гиперребра |
+| `isConnected` | `include/hypergraph.h`, `src/hypergraph.cpp` | связность гиперграфа |
+| `joinSelectivity` | `include/costmodel.h`, `src/costmodel.cpp` | произведение селективностей соединяющих рёбер |
+| `joinCardinality` | `include/costmodel.h`, `src/costmodel.cpp` | кардинальность результата соединения |
+| `PlanNode`, `Plan`, `DpTable` | `include/plan.h` | узел арены, запись ДП, таблица |
+| `PlanArena` | `include/plan.h` | хранение узлов планов, снаружи — индексы |
+| `neighborhood` | `include/dphyp.h`, `src/dphyp.cpp` | окрестность `N(S)` |
+| `hasConnectingEdge` | `include/dphyp.h`, `src/dphyp.cpp` | проверка ребра между двумя множествами |
+| `dphyp` | `include/dphyp.h`, `src/dphyp.cpp` | запуск `Solve`, возврат плана и арены |
+| `Context::emitCsg` | `src/dphyp.cpp` | перебор дополнений для `S1` |
+| `Context::enumerateCsgRec` | `src/dphyp.cpp` | перечисление связных расширений `S1` |
+| `Context::enumerateCmpRec` | `src/dphyp.cpp` | рекурсивное достраивание дополнения |
+| `Context::emitCsgCmp` | `src/dphyp.cpp` | соединение планов и обновление `dpTable` |
+| `forEachSubsetBySize` | `src/dphyp.cpp` | подмножества по возрастанию мощности |
+| `toString`, `explain` | `include/plan_print.h`, `src/plan_print.cpp` | печать дерева плана и его стоимости |
+| `parseQuery` | `include/parser.h`, `src/parser.cpp` | разбор текстового формата запроса |
+| `demoFig2`, `demoChain`, `demoStar`, `demoClique`, `demoHyper` | `include/demo.h`, `src/demo.cpp` | встроенные демо-запросы |
 | `bruteForceCost` | `tests/bruteforce.h` | оракул полного перебора для тестов |
 
 ## Сложность и ограничения
