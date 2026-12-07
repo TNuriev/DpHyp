@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (library + demo)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Configure (tests)
+        run: cmake -S . -B build-tests -DCMAKE_BUILD_TYPE=Release -DDHPYP_BUILD_TESTS=ON
+
+      - name: Build tests
+        run: cmake --build build-tests --config Release
+
+      - name: Run tests
+        run: ctest --test-dir build-tests --output-on-failure
